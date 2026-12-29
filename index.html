@@ -72,6 +72,7 @@ section{padding:72px 0}
 .nav a:hover{color:var(--purple)}
 .top-cta{margin-left:6px;min-height:46px;padding:10px 22px}
 .top-cta .cta-short{display:none}
+.top-login{margin-left:6px;min-height:46px;padding:10px 22px;white-space:nowrap}
 
 /* ---------- hero ---------- */
 .hero{padding:64px 0 84px;position:relative;overflow:hidden}
@@ -313,7 +314,8 @@ footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
 
 @media (max-width:960px){
   .nav{display:none}
-  .top-cta{margin-left:auto}
+  .top-login{margin-left:auto}
+  .top-cta{margin-left:0}
   .hero-grid{grid-template-columns:1fr;gap:48px}
   .hero .lead{max-width:none}
   .compare,.plans,.tab-panel,.case,.lead-box{grid-template-columns:1fr}
@@ -331,7 +333,11 @@ footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
   .mini-row{flex-wrap:wrap}
   .mini-row .what{max-width:calc(100vw - 190px)}
   .mini-row .tag{margin-left:52px}
-  .top-cta{white-space:nowrap;font-size:.92rem;padding:10px 18px}
+  .topbar-in{gap:8px}
+  .logo{font-size:1.05rem;gap:7px}
+  .logo .bubble{width:30px;height:30px;border-radius:10px}
+  .top-login{white-space:nowrap;font-size:.88rem;padding:9px 12px}
+  .top-cta{white-space:nowrap;font-size:.88rem;padding:9px 12px}
   .top-cta .cta-long{display:none}
   .top-cta .cta-short{display:inline}
   .hero-badge{border-radius:22px}
@@ -363,6 +369,7 @@ footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
+    <a class="btn btn-ghost top-login" href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Entrar na área do cliente AtendeJá (abre em nova aba)">Entrar</a>
     <a class="btn btn-primary top-cta" href="#demonstracao"><span class="cta-long">Quero uma demonstração</span><span class="cta-short">Demonstração</span></a>
   </div>
 </header>
@@ -781,6 +788,7 @@ footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
       <a href="#como-funciona">Como funciona</a>
       <a href="#planos">Planos</a>
       <a href="#contato">Falar com a gente</a>
+      <a href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer">Entrar — área do cliente</a>
     </nav>
   </div>
 </footer>
