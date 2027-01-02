@@ -3,353 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="description" content="AtendeJá: atendimento automático no WhatsApp para restaurantes e delivery. Responde cardápio, taxa, horário e monta o pedido na hora — e chama sua equipe quando precisa.">
-<link rel="icon" href="data:,">
-<title>AtendeJá — Atendimento automático no WhatsApp para restaurantes e delivery</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="AtendeJá: robô de WhatsApp para restaurantes e delivery. Pega o pedido completo, não inventa preço e chama sua equipe na dúvida. Piloto R$ 97 no primeiro mês, depois R$ 197/mês.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2325d366'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230b141a'%3EA%3C/text%3E%3C/svg%3E">
+<title>AtendeJá — Robô de WhatsApp para restaurantes e delivery</title>
 <style>
 :root{
-  --ink:#171221; --muted:#4c445c; --purple:#6d28d9; --purple-dark:#4c1d95;
-  --violet-soft:#ede9fe; --lime:#c8f169; --lime-soft:#f2fbdd; --green:#128c4a;
-  --wa:#dcf8c6; --wa-bg:#ece5dd; --card:#ffffff; --line:#e3ddf2;
-  --shadow:8px 8px 0 rgba(23,18,33,.92);
-  --radius:24px;
+  --bg:#0b141a; --bg2:#0f1c24; --card:#13242e; --card2:#182f3c;
+  --line:rgba(255,255,255,.09); --text:#e9edef; --muted:#a7b8c0;
+  --green:#25d366; --green-d:#128c7e; --green-soft:rgba(37,211,102,.14);
+  --wa-bg:#0b141a; --wa-in:#1f2c34; --wa-out:#005c4b; --wa-head:#1f2c34;
+  --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0; color:var(--ink);
-  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:
-    radial-gradient(900px 600px at 8% -5%, #ddd0fb 0%, transparent 60%),
-    radial-gradient(900px 700px at 105% 12%, #dff5ae 0%, transparent 55%),
-    linear-gradient(180deg,#f4f0fd 0%,#f7f6ee 55%,#eef7dc 130%);
-  line-height:1.55;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-}
-img,svg{display:block}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:800}
-h2{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:800}
-h3{font-size:1.25rem;font-weight:800}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.1rem,5.4vw,3.7rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:750}
 p{margin:0}
-.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:34rem}
-section{padding:72px 0}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:16px}
-.kicker .num{border:2px solid var(--purple);border-radius:9px;padding:1px 7px;letter-spacing:0}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  min-height:52px;padding:13px 26px;border-radius:999px;border:2px solid var(--ink);
-  font:inherit;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.btn-primary{background:var(--purple);color:#fff;box-shadow:4px 4px 0 var(--ink)}
-.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn-ghost{background:#fff;color:var(--ink)}
-.btn-ghost:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
-.btn-lime{background:var(--lime);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
-.btn-lime:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:var(--muted);max-width:36rem}
+section{padding:68px 0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+  padding:13px 26px;border-radius:999px;border:1px solid transparent;font:inherit;
+  font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn-wa{background:var(--green);color:#06281a;box-shadow:0 10px 28px rgba(37,211,102,.28)}
+.btn-wa:hover{transform:translateY(-2px);background:#2fe07a}
+.btn-ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--green);color:var(--green)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 
-/* ---------- topo ---------- */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(250,248,255,.88);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.topbar-in{display:flex;align-items:center;gap:26px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-decoration:none;color:var(--purple-dark)}
-.logo .bubble{
-  width:38px;height:38px;border-radius:13px;background:var(--purple);color:#fff;
-  display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);flex:none;
-}
-.nav{display:flex;gap:24px;margin-left:auto}
+/* topo */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,20,26,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:22px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;letter-spacing:-.03em;text-decoration:none}
+.logo .mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:#06281a;display:grid;place-items:center;flex:none}
+.nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;font-weight:600;color:var(--muted);padding:10px 2px}
-.nav a:hover{color:var(--purple)}
-.top-cta{margin-left:6px;min-height:46px;padding:10px 22px}
-.top-cta .cta-short{display:none}
-.top-login{margin-left:6px;min-height:46px;padding:10px 22px;white-space:nowrap}
+.nav a:hover{color:var(--green)}
+.top-login{min-height:44px;padding:9px 20px}
+.top-wa{min-height:44px;padding:9px 20px}
 
-/* ---------- hero ---------- */
-.hero{padding:64px 0 84px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);
-  border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink);
-  margin-bottom:24px;
-}
-.hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
-.hero h1 .hl{background:linear-gradient(transparent 62%,var(--lime) 62%);padding:0 4px}
-.hero .lead{margin:22px 0 30px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-points{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px;font-weight:600}
+/* hero */
+.hero{position:relative;padding:60px 0 76px;overflow:hidden;
+  background:
+    radial-gradient(820px 520px at 88% -10%,rgba(37,211,102,.20),transparent 60%),
+    radial-gradient(720px 520px at -8% 22%,rgba(18,140,126,.20),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);
+  border:1px solid rgba(37,211,102,.45);color:#8ff0b3;border-radius:999px;
+  padding:7px 15px;font-weight:700;font-size:.88rem;margin-bottom:22px}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+.hero h1 .hl{color:var(--green)}
+.hero .lead{margin:20px 0 28px}
+.hero-ctas{display:flex;gap:13px;flex-wrap:wrap}
+.hero-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;font-weight:600;color:#d5e2e8}
 .hero-points li{display:flex;gap:10px;align-items:flex-start}
-.hero-points .tick{
-  flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);
-  border:2px solid var(--ink);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px;
-}
-.float-tag{
-  position:absolute;background:#fff;border:1.5px solid var(--line);border-radius:14px;
-  padding:9px 14px;font-weight:700;font-size:.88rem;color:var(--purple-dark);
-  box-shadow:0 10px 26px rgba(76,29,149,.14);pointer-events:none;
-}
+.tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-soft);
+  border:1px solid rgba(37,211,102,.55);color:var(--green);display:grid;place-items:center;
+  font-size:.8rem;font-weight:800;margin-top:1px}
+.hero-price{margin-top:26px;font-weight:700;color:#8ff0b3}
+.hero-price strong{color:#fff}
 
-/* ---------- celular / demonstração ---------- */
-.phone-zone{position:relative}
-.phone{
-  width:min(380px,100%);margin:0 auto;background:#111;border-radius:44px;padding:12px;
-  box-shadow:14px 14px 0 rgba(23,18,33,.9);border:2px solid var(--ink);
-}
-.phone-screen{background:var(--wa-bg);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;height:600px}
-.wa-head{background:#075e54;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.wa-avatar{width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;flex:none}
+/* celular */
+.phone{width:min(372px,100%);margin:0 auto;background:#000;border-radius:44px;padding:11px;
+  border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow)}
+.phone-screen{background:var(--wa-bg);border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+.wa-head{background:var(--wa-head);padding:13px 15px;display:flex;align-items:center;gap:11px}
+.wa-avatar{width:42px;height:42px;border-radius:50%;background:var(--green);color:#06281a;
+  display:grid;place-items:center;font-weight:800;flex:none}
 .wa-head .name{font-weight:800;line-height:1.2}
-.wa-head .status{font-size:.82rem;opacity:.9}
-.wa-head .demo-flag{margin-left:auto;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.06em}
-.chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:9px}
-.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.95rem;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
-.msg.bot{background:#fff;border-top-left-radius:4px;align-self:flex-start}
-.msg.user{background:var(--wa);border-top-right-radius:4px;align-self:flex-end}
-.msg .time{display:block;text-align:right;font-size:.7rem;color:#667781;margin-top:4px}
-.msg.typing{display:flex;gap:5px;align-items:center;padding:14px}
-.msg.typing span{width:8px;height:8px;border-radius:50%;background:#9aa7ad;animation:blink 1s infinite}
-.msg.typing span:nth-child(2){animation-delay:.18s}
-.msg.typing span:nth-child(3){animation-delay:.36s}
-@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
-.quick{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px 4px;background:var(--wa-bg)}
-.quick button{
-  font:inherit;font-size:.86rem;font-weight:700;min-height:38px;padding:8px 14px;
-  border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple-dark);cursor:pointer;
-}
-.quick button:hover{background:var(--violet-soft)}
-.chat-form{display:flex;gap:9px;padding:10px 12px 14px;background:var(--wa-bg)}
-.chat-form input{
-  flex:1;min-width:0;font:inherit;font-size:.95rem;border:none;border-radius:999px;
-  padding:12px 17px;min-height:48px;background:#fff;outline:none;
-}
-.chat-form input:focus{box-shadow:0 0 0 3px var(--purple)}
-.chat-form button{
-  flex:none;width:48px;height:48px;border-radius:50%;border:none;background:#25d366;color:#fff;
-  cursor:pointer;display:grid;place-items:center;
-}
-.phone-note{text-align:center;color:var(--muted);font-weight:600;font-size:.92rem;margin-top:20px}
+.wa-head .status{font-size:.82rem;color:var(--muted)}
+.demo-flag{margin-left:auto;background:var(--green-soft);border:1px solid rgba(37,211,102,.5);
+  color:#8ff0b3;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.06em}
+.chat{padding:16px 13px;display:flex;flex-direction:column;gap:9px;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px}
+.msg{max-width:87%;padding:9px 12px;border-radius:13px;font-size:.94rem;line-height:1.45;
+  white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.msg.bot{background:var(--wa-in);border-top-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--wa-out);border-top-right-radius:4px;align-self:flex-end}
+.msg .time{display:block;text-align:right;font-size:.68rem;color:rgba(255,255,255,.55);margin-top:3px}
+.msg strong{color:#8ff0b3}
+.phone-note{text-align:center;color:var(--muted);font-weight:600;font-size:.92rem;margin-top:18px}
 
-/* ---------- segmentos ---------- */
-.segments{padding:0 0 8px}
-.segments p{text-align:center;font-weight:700;color:var(--muted);margin-bottom:16px}
-.seg-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.seg-row span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+/* passos e recursos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px}
+.step .n{width:50px;height:50px;border-radius:15px;background:var(--green);color:#06281a;
+  display:grid;place-items:center;font-size:1.3rem;font-weight:800;margin-bottom:16px}
+.step p{color:var(--muted);margin-top:9px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+.feat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px}
+.feat .ic{font-size:1.7rem;margin-bottom:12px}
+.feat p{color:var(--muted);margin-top:8px}
+.feat .tag{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:800;
+  padding:4px 11px;border-radius:999px;background:var(--green-soft);color:#8ff0b3;
+  border:1px solid rgba(37,211,102,.4)}
+.feat .tag.soon{background:rgba(255,193,7,.13);color:#ffd66e;border-color:rgba(255,193,7,.4)}
 
-/* ---------- antes / depois ---------- */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
-.panel{border:2px solid var(--ink);border-radius:var(--radius);padding:30px;background:#fff}
-.panel.before{background:#f3f1f8;color:var(--muted)}
-.panel.after{background:var(--lime-soft);box-shadow:var(--shadow)}
-.panel h3{margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-weight:600}
-.panel li{display:flex;gap:11px;align-items:flex-start}
-.panel .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:800;border:2px solid var(--ink)}
-.panel.before .ic{background:#fff;color:#b3261e}
-.panel.after .ic{background:var(--lime);color:var(--ink)}
-
-/* ---------- passos ---------- */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
-.step{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
-.step .n{
-  width:52px;height:52px;border-radius:16px;background:var(--purple);color:#fff;
-  display:grid;place-items:center;font-size:1.35rem;font-weight:800;margin-bottom:18px;
-  box-shadow:3px 3px 0 var(--ink);
-}
-.step:nth-child(2) .n{background:var(--lime);color:var(--ink)}
-.step p{color:var(--muted);margin-top:10px;font-weight:500}
-
-/* ---------- funcionalidades (bento) ---------- */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:44px}
-.bcard{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.bcard .visual{background:linear-gradient(160deg,#f1ebfe,#e6f6c4);padding:22px;border-bottom:2px solid var(--ink)}
-.bcard .body{padding:24px 26px 28px}
-.bcard .body p{color:var(--muted);margin-top:9px;font-weight:500}
-.span4{grid-column:span 4}.span3{grid-column:span 3}.span2{grid-column:span 2}
-.mini-inbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px}
-.mini-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px}
-.mini-row + .mini-row{border-top:1px solid #f0edf7}
-.mini-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
-.mini-row .who{font-weight:800;line-height:1.25}
-.mini-row .what{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
-.mini-row .tag{margin-left:auto;flex:none;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px}
-.tag-ia{background:#dcf5e3;color:#0b6b34}
-.tag-humano{background:#fdeec9;color:#8a5a00}
-.bubble-demo{display:grid;gap:9px}
-.bubble-demo .b{max-width:88%;padding:11px 15px;border-radius:15px;font-size:.95rem;font-weight:600;background:#fff;box-shadow:0 2px 8px rgba(23,18,33,.08)}
-.bubble-demo .b.me{background:var(--wa);justify-self:end}
-.bubble-demo .b.sys{background:var(--violet-soft);color:var(--purple-dark);justify-self:center;text-align:center;font-size:.88rem}
-.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.funnel .col h4{margin:0 0 9px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.funnel .card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:.9rem;margin-bottom:9px}
-.funnel .card small{display:block;color:var(--muted);font-weight:600}
-.funnel .card.hot{border-color:var(--purple);box-shadow:3px 3px 0 var(--purple)}
-.big-stat{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chips span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem}
-
-/* ---------- abas por segmento ---------- */
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:38px 0 24px}
-.tabs button{
-  font:inherit;font-weight:800;min-height:48px;padding:11px 22px;border-radius:999px;
-  border:2px solid var(--ink);background:#fff;cursor:pointer;
-}
-.tabs button[aria-selected="true"]{background:var(--purple);color:#fff;box-shadow:4px 4px 0 var(--ink)}
-.tab-panel{
-  background:#fff;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
-}
-.tab-panel .desc{color:var(--muted);font-weight:500;margin-top:12px}
-.tab-panel ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-weight:700}
-.tab-panel li{display:flex;gap:10px}
-.tab-panel li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;font-size:.8rem}
-.tab-chat{background:var(--wa-bg);border-radius:20px;padding:20px;display:grid;gap:10px}
-.tab-chat .b{max-width:90%;padding:11px 15px;border-radius:15px;font-size:.96rem;font-weight:600;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);white-space:pre-line}
-.tab-chat .b.me{background:var(--wa);justify-self:end}
-
-/* ---------- case piloto ---------- */
-.case{
-  background:var(--ink);color:#fff;border-radius:32px;padding:52px;
-  display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;
-  box-shadow:12px 12px 0 var(--purple);
-}
-.case .kicker{color:var(--lime)}
-.case .kicker .num{border-color:var(--lime)}
-.case p{color:#cfc8e0;font-weight:500;margin-top:16px}
-.case .quote-slot{
-  border:2px dashed rgba(255,255,255,.4);border-radius:var(--radius);padding:30px;text-align:center;
-}
-.case .stars{font-size:1.5rem;letter-spacing:.25em;color:var(--lime)}
-.case .quote-slot p{margin-top:12px}
-.case .perks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:11px;font-weight:700}
-.case .perks li{display:flex;gap:11px;align-items:flex-start}
-.case .perks .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
-
-/* ---------- planos ---------- */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px;align-items:stretch}
-.plan{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column}
-.plan.featured{background:var(--violet-soft);box-shadow:var(--shadow);position:relative}
-.plan .flag{
-  position:absolute;top:-17px;right:28px;background:var(--lime);border:2px solid var(--ink);
-  border-radius:999px;padding:5px 16px;font-weight:800;font-size:.85rem;box-shadow:3px 3px 0 var(--ink);
-}
-.plan .desc{color:var(--muted);font-weight:500;margin-top:9px}
-.price{margin:24px 0 4px}
-.price .from{font-weight:700;color:var(--muted)}
-.price .value{font-size:2.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+/* preço */
+.plans{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:42px;align-items:stretch}
+.plan{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:24px;padding:34px;display:flex;flex-direction:column;position:relative}
+.plan.featured{border-color:rgba(37,211,102,.6);box-shadow:0 20px 50px rgba(37,211,102,.12)}
+.plan .flag{position:absolute;top:-15px;right:26px;background:var(--green);color:#06281a;
+  border-radius:999px;padding:5px 15px;font-weight:800;font-size:.84rem}
+.plan .desc{color:var(--muted);margin-top:9px}
+.price{margin:22px 0 4px}
+.price .value{font-size:2.8rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .price .per{font-weight:700;color:var(--muted)}
-.plan .setup{font-weight:700;color:var(--purple-dark);margin-bottom:22px}
-.plan ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px;font-weight:600}
-.plan li{display:flex;gap:11px;align-items:flex-start}
-.plan li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
+.price .then{color:#8ff0b3;font-weight:700;margin-top:6px}
+.plan ul{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:11px;font-weight:600;color:#d5e2e8}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"✓";flex:none;width:23px;height:23px;border-radius:50%;
+  background:var(--green-soft);border:1px solid rgba(37,211,102,.55);color:var(--green);
+  display:grid;place-items:center;font-size:.78rem;font-weight:800;margin-top:1px}
 .plan .btn{margin-top:auto;width:100%}
-.plans-note{text-align:center;color:var(--muted);font-weight:600;margin-top:26px;max-width:44rem;margin-left:auto;margin-right:auto}
+.plans-note{color:var(--muted);font-weight:600;margin-top:24px;max-width:46rem}
 
-/* ---------- faq ---------- */
-.faq{max-width:820px;margin:40px auto 0;display:grid;gap:14px}
-.faq details{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:6px 24px}
-.faq summary{
-  font-weight:800;font-size:1.05rem;cursor:pointer;list-style:none;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:10px 0;
-}
+/* faq */
+.faq{max-width:820px;margin:38px auto 0;display:grid;gap:13px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 22px}
+.faq summary{font-weight:800;font-size:1.04rem;cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:10px 0}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--violet-soft);color:var(--purple-dark);display:grid;place-items:center;font-size:1.25rem;font-weight:800}
+.faq summary::after{content:"+";flex:none;width:31px;height:31px;border-radius:50%;
+  background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:1.2rem}
 .faq details[open] summary::after{content:"–"}
-.faq details p{color:var(--muted);font-weight:500;padding:0 0 22px}
+.faq details p{color:var(--muted);padding:0 0 20px}
 
-/* ---------- formulário ---------- */
-.lead-box{
-  background:#fff;border:2px solid var(--ink);border-radius:32px;box-shadow:var(--shadow);
-  padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:44px;
-}
-.lead-box .desc{color:var(--muted);font-weight:500;margin-top:14px}
-.lead-steps{list-style:none;counter-reset:ls;margin:26px 0 0;padding:0;display:grid;gap:16px;font-weight:700}
-.lead-steps li{display:flex;gap:13px;align-items:flex-start;counter-increment:ls}
-.lead-steps li::before{
-  content:counter(ls);flex:none;width:30px;height:30px;border-radius:50%;
-  background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.92rem;
-}
-form.lead{display:grid;gap:16px}
-.field label{display:block;font-weight:800;margin-bottom:7px}
-.field input,.field select,.field textarea{
-  width:100%;font:inherit;font-size:1rem;border:2px solid var(--line);border-radius:14px;
-  padding:13px 16px;min-height:52px;background:#fbfafe;color:var(--ink);
-}
-.field textarea{min-height:96px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--violet-soft)}
-.form-msg{font-weight:700;min-height:1.5em}
-.form-msg.ok{color:#0b6b34}
-.form-msg.err{color:#b3261e}
-.preview{
-  display:none;background:var(--wa-bg);border-radius:16px;padding:16px;
-}
-.preview.show{display:block}
-.preview .b{background:var(--wa);border-radius:13px;padding:12px 15px;white-space:pre-line;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+/* contato */
+.contact{background:linear-gradient(160deg,rgba(37,211,102,.16),var(--card) 55%);
+  border:1px solid rgba(37,211,102,.4);border-radius:28px;padding:44px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
+.contact .desc{color:var(--muted);margin-top:13px;max-width:30rem}
+.contact-cards{display:grid;gap:14px}
+.contact-card{display:flex;align-items:center;gap:15px;background:rgba(11,20,26,.55);
+  border:1px solid var(--line);border-radius:17px;padding:17px 19px;text-decoration:none;
+  transition:border-color .15s ease,transform .15s ease}
+.contact-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.contact-card .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--green);
+  color:#06281a;display:grid;place-items:center;font-size:1.35rem}
+.contact-card .ic.mail{background:var(--card2);color:var(--green);border:1px solid rgba(37,211,102,.5)}
+.contact-card small{display:block;color:var(--muted);font-weight:700}
+.contact-card strong{font-size:1.06rem;word-break:break-all}
 
-footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
-.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.foot p{color:var(--muted);font-weight:600}
-.foot nav{display:flex;gap:20px;flex-wrap:wrap}
-.foot nav a{font-weight:700;text-decoration:none;padding:8px 2px}
-.foot nav a:hover{color:var(--purple)}
+footer{padding:46px 0 118px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;justify-content:space-between}
+.foot p{color:var(--muted);font-weight:600;max-width:34rem}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot nav a{font-weight:700;text-decoration:none;padding:8px 2px;color:#d5e2e8}
+.foot nav a:hover{color:var(--green)}
+.honest{margin-top:26px;color:var(--muted);font-size:.94rem}
 
-/* barra fixa no celular */
-.mobile-cta{display:none}
+/* botão flutuante */
+.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#06281a;
+  font-weight:800;text-decoration:none;border-radius:999px;padding:14px 20px;min-height:54px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .15s ease}
+.wa-float:hover{transform:translateY(-2px)}
 
-.reveal{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .msg.typing span{animation:none}
-  .btn{transition:none}
-}
-
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.wa-float,.contact-card{transition:none}}
 @media (max-width:960px){
   .nav{display:none}
   .top-login{margin-left:auto}
-  .top-cta{margin-left:0}
-  .hero-grid{grid-template-columns:1fr;gap:48px}
-  .hero .lead{max-width:none}
-  .compare,.plans,.tab-panel,.case,.lead-box{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .span4,.span3,.span2{grid-column:span 6}
-  .case,.lead-box{padding:34px 26px}
-  .float-tag{display:none}
+  .hero-grid,.plans,.contact{grid-template-columns:1fr}
+  .steps,.features{grid-template-columns:1fr}
+  .contact{padding:32px 24px}
 }
-@media (max-width:640px){
-  section{padding:52px 0}
-  .hero{padding:40px 0 60px}
-  .phone-screen{height:560px}
-  .funnel{grid-template-columns:1fr 1fr 1fr;gap:7px}
-  .funnel .card{font-size:.8rem;padding:8px}
-  .mini-row{flex-wrap:wrap}
-  .mini-row .what{max-width:calc(100vw - 190px)}
-  .mini-row .tag{margin-left:52px}
-  .topbar-in{gap:8px}
-  .logo{font-size:1.05rem;gap:7px}
-  .logo .bubble{width:30px;height:30px;border-radius:10px}
-  .top-login{white-space:nowrap;font-size:.88rem;padding:9px 12px}
-  .top-cta{white-space:nowrap;font-size:.88rem;padding:9px 12px}
-  .top-cta .cta-long{display:none}
-  .top-cta .cta-short{display:inline}
-  .hero-badge{border-radius:22px}
-  .mobile-cta .btn{font-size:.88rem;padding:12px 6px;white-space:nowrap}
-  .plan{padding:30px 24px}
-  .mobile-cta{
-    display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;
-    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:rgba(250,248,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
-  }
-  .mobile-cta .btn{flex:1;min-width:0;min-height:52px;padding:12px 10px;font-size:.95rem}
-  footer{padding-bottom:170px}
+@media (max-width:560px){
+  section{padding:50px 0}
+  .hero{padding:38px 0 56px}
+  .logo{font-size:1.15rem}
+  .top-login,.top-wa{padding:9px 14px;font-size:.9rem}
+  .top-wa .long{display:none}
+  .hero-ctas .btn{flex:1}
+  .wa-float span{display:none}
+  .wa-float{padding:15px;border-radius:50%}
+  footer{padding-bottom:110px}
 }
 </style>
 </head>
@@ -358,410 +199,244 @@ footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="logo" href="#inicio" aria-label="AtendeJá — início">
-      <span class="bubble" aria-hidden="true">
+      <span class="mark" aria-hidden="true">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       </span>
       AtendeJá
     </a>
     <nav class="nav" aria-label="Navegação principal">
       <a href="#como-funciona">Como funciona</a>
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#planos">Planos</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#preco">Preço</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-ghost top-login" href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Entrar na área do cliente AtendeJá (abre em nova aba)">Entrar</a>
-    <a class="btn btn-primary top-cta" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20atendimento%20autom%C3%A1tico%20no%20WhatsApp%20para%20meu%20restaurante/delivery." target="_blank" rel="noopener noreferrer"><span class="cta-long">Quero uma demonstração</span><span class="cta-short">Demonstração</span></a>
+    <a class="btn btn-ghost top-login" href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer">Entrar</a>
+    <a class="btn btn-wa top-wa" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20rob%C3%B4%20de%20WhatsApp%20para%20meu%20restaurante%2Fdelivery." target="_blank" rel="noopener noreferrer">💬 <span class="long">Falar no </span>WhatsApp</a>
   </div>
 </header>
 
 <main id="inicio">
 
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 <div class="hero">
-  <span class="float-tag" style="top:90px;right:4%">Respondendo às 23h47 🌙</span>
-  <span class="float-tag" style="bottom:120px;left:2%">Pedido montado ✓</span>
   <div class="wrap hero-grid">
     <div>
-      <span class="hero-badge"><span class="dot"></span> Para restaurantes e delivery que vendem pelo WhatsApp · Curitiba e região</span>
-      <h1>Seu cliente manda mensagem.<br><span class="hl">Resposta na hora.</span></h1>
-      <p class="lead">O AtendeJá é um assistente automático no WhatsApp do seu restaurante: responde cardápio, preços, taxa e prazo de entrega, horário e formas de pagamento — e já monta o pedido. Quando o assunto precisa de uma pessoa, ele chama a sua equipe com a conversa resumida.</p>
+      <span class="badge"><span class="dot"></span> Para restaurantes e delivery que vendem pelo WhatsApp</span>
+      <h1>Seu cliente chama no WhatsApp.<br><span class="hl">O pedido sai montado.</span></h1>
+      <p class="lead">O AtendeJá é um robô de atendimento que pega o pedido completo: item, endereço, taxa de entrega e pagamento. Ele <strong>não inventa preço</strong> — só responde com o que está cadastrado na sua loja. Na dúvida, chama a sua equipe com a conversa resumida.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#demonstracao">Testar a demonstração</a>
-        <a class="btn btn-ghost" href="#planos">Ver planos e preços</a>
+        <a class="btn btn-wa" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20rob%C3%B4%20de%20WhatsApp%20para%20meu%20restaurante%2Fdelivery." target="_blank" rel="noopener noreferrer">💬 Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer">Entrar no sistema</a>
       </div>
       <ul class="hero-points">
-        <li><span class="tick">✓</span> Funciona no pico e fora do horário, quando ninguém consegue responder</li>
-        <li><span class="tick">✓</span> Só responde com o que estiver cadastrado — não inventa preço nem taxa</li>
-        <li><span class="tick">✓</span> Implantação com a conexão oficial da Meta — nada de robô de QR Code colocando o número da loja em risco</li>
+        <li><span class="tick">✓</span> Responde na hora no pico e fora do horário, quando ninguém consegue parar</li>
+        <li><span class="tick">✓</span> Cardápio do dia, taxa por distância, troco e comprovante de Pix</li>
+        <li><span class="tick">✓</span> Conexão oficial da Meta — nada de robô de QR Code arriscando o número da loja</li>
       </ul>
-      <p style="margin-top:24px;font-weight:700;color:var(--purple-dark)">🚀 Piloto em preparação em Curitiba — condição especial aberta para os primeiros restaurantes. <a href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20atendimento%20autom%C3%A1tico%20no%20WhatsApp%20para%20meu%20restaurante/delivery." target="_blank" rel="noopener noreferrer">Quero entrar</a></p>
+      <p class="hero-price">🚀 Piloto: <strong>R$ 97 no primeiro mês</strong> de teste e ajustes, depois R$ 197/mês. Só mensalidade.</p>
     </div>
 
-    <div class="phone-zone" id="demonstracao">
-      <div class="phone" role="region" aria-label="Demonstração interativa do atendimento automático">
+    <div>
+      <div class="phone" role="img" aria-label="Exemplo de conversa: cliente pede marmita, robô mostra cardápio limpo, confirma pedido com taxa grátis e pagamento no Pix">
         <div class="phone-screen">
           <div class="wa-head">
-            <span class="wa-avatar" aria-hidden="true">LE</span>
+            <span class="wa-avatar" aria-hidden="true">🍽️</span>
             <div>
-              <div class="name">Loja Exemplo</div>
+              <div class="name">Seu Restaurante</div>
               <div class="status">online · responde na hora</div>
             </div>
-            <span class="demo-flag">DEMONSTRAÇÃO</span>
+            <span class="demo-flag">EXEMPLO</span>
           </div>
-          <div class="chat" id="chat" aria-live="polite"></div>
-          <div class="quick" id="quick">
-            <button type="button" data-q="Vocês entregam no meu endereço? Qual a taxa?">Entregam aqui? Qual a taxa?</button>
-            <button type="button" data-q="Quero ver o cardápio">Ver o cardápio</button>
-            <button type="button" data-q="Qual o horário de funcionamento?">Horário</button>
-            <button type="button" data-q="Quero fazer um pedido">Fazer um pedido</button>
+          <div class="chat">
+            <div class="msg user">oi, qual o cardápio de hoje?<span class="time">11:42 ✓✓</span></div>
+            <div class="msg bot">Claro! Cardápio de hoje 😊
+🍽️ Proteínas: alcatra e coxa de frango
+
+• <strong>Marmita P R$ 22,90 | G R$ 29,90</strong>
+• Feijoada completa (serve 2) R$ 55,00 — só sábado
+
+Quer pedir alguma?<span class="time">11:42</span></div>
+            <div class="msg user">quero uma G sem cebola, rua das flores 123, capão raso. pago no pix<span class="time">11:43 ✓✓</span></div>
+            <div class="msg bot"><strong>Pedido confirmado! ✅</strong>
+• Marmita G — R$ 29,90 (sem cebola)
+• Taxa de entrega: <strong>grátis</strong>
+• Total: <strong>R$ 29,90</strong>
+• Pagamento: Pix
+
+É só pagar na chave da loja e mandar o comprovante aqui. Prazo: 20 a 30 min 😊<span class="time">11:43</span></div>
           </div>
-          <form class="chat-form" id="chatForm">
-            <label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">Digite sua mensagem para a loja de demonstração</label>
-            <input id="chatInput" type="text" placeholder="Pergunte como um cliente…" autocomplete="off">
-            <button type="submit" aria-label="Enviar mensagem">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
-            </button>
-          </form>
         </div>
       </div>
-      <p class="phone-note">👆 Toque nas perguntas ou digite a sua — é assim que seu cliente vai ser atendido.</p>
+      <p class="phone-note">É assim que seu cliente vai ser atendido — direto, sem enrolação.</p>
     </div>
   </div>
 </div>
 
-<!-- ================= SEGMENTOS ================= -->
-<div class="wrap segments">
-  <p>Feito para restaurantes e delivery que recebem pedido pelo WhatsApp</p>
-  <div class="seg-row">
-    <span>🍔 Lanchonetes</span><span>🍕 Pizzarias</span><span>🍱 Marmitas</span>
-    <span>🍧 Açaí e doces</span><span>🍽️ Restaurantes</span><span>🛵 Delivery</span>
-    <span>🍗 Frango e porções</span><span>🥗 Comida saudável</span>
-  </div>
-</div>
-
-<!-- ================= PROBLEMA ================= -->
-<section>
-  <div class="wrap reveal">
-    <span class="kicker"><span class="num">01</span> O problema</span>
-    <h2>Cliente sem resposta<br>é cliente do concorrente</h2>
-    <div class="compare">
-      <div class="panel before">
-        <h3>😩 Sem atendimento automático</h3>
-        <ul>
-          <li><span class="ic">✕</span> No horário de pico, a mensagem fica esperando — e o cliente desiste</li>
-          <li><span class="ic">✕</span> Fora do horário, só responde no dia seguinte, quando já comprou em outro lugar</li>
-          <li><span class="ic">✕</span> A equipe para o que está fazendo pra responder sempre as mesmas perguntas</li>
-          <li><span class="ic">✕</span> Pedido anotado no meio da conversa, endereço e pagamento se perdem</li>
-        </ul>
-      </div>
-      <div class="panel after">
-        <h3>⚡ Com o AtendeJá</h3>
-        <ul>
-          <li><span class="ic">✓</span> Resposta na hora, mesmo com a loja cheia ou fechada</li>
-          <li><span class="ic">✓</span> Cardápio, taxa, prazo e pagamento respondidos sem ocupar a equipe</li>
-          <li><span class="ic">✓</span> Pedido montado e organizado, pronto pra loja confirmar</li>
-          <li><span class="ic">✓</span> Assunto delicado vai pra uma pessoa, com o resumo da conversa</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= COMO FUNCIONA ================= -->
-<section id="como-funciona" style="padding-top:20px">
-  <div class="wrap reveal">
-    <span class="kicker"><span class="num">02</span> Como funciona</span>
-    <h2>Você conta como a loja funciona.<br>A gente monta o atendente.</h2>
-    <p class="lead" style="margin-top:18px">Sem você precisar aprender sistema novo: a implantação é feita com você, e nada entra no ar sem teste.</p>
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap">
+    <span class="kicker">Como funciona</span>
+    <h2>Você conta como a loja funciona.<br>A gente monta o robô.</h2>
     <div class="steps">
       <div class="step">
         <div class="n">1</div>
-        <h3>Você conta, a gente cadastra</h3>
-        <p>Cardápio e preços, horários, área de entrega, taxa por distância e prazo, formas de pagamento e as perguntas que seus clientes mais fazem. É só isso que o assistente vai saber — e é só isso que ele responde.</p>
+        <h3>Cadastramos sua loja</h3>
+        <p>Cardápio e preços, proteínas de cada dia, horários, taxa por distância, formas de pagamento e as perguntas que seus clientes mais fazem.</p>
       </div>
       <div class="step">
         <div class="n">2</div>
-        <h3>Testamos juntos antes de ligar</h3>
-        <p>Você conversa com o assistente como se fosse cliente, corrige o que quiser e aprova as respostas. Só depois conectamos no número da loja, pela API oficial da Meta.</p>
+        <h3>Você testa como cliente</h3>
+        <p>Antes de ligar no número oficial, você conversa com o robô no simulador, corrige o que quiser e aprova as respostas. Nada entra no ar sem teste.</p>
       </div>
       <div class="step">
         <div class="n">3</div>
         <h3>Cliente atendido, equipe no controle</h3>
-        <p>O assistente atende na hora e organiza os pedidos. Num painel simples, você vê quem está com ele e quem precisa de uma pessoa — e assume a conversa quando quiser.</p>
+        <p>O robô atende e organiza os pedidos num painel simples. Assunto delicado vai pra uma pessoa, com o resumo da conversa.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FUNCIONALIDADES ================= -->
-<section id="funcionalidades" style="padding-top:20px">
-  <div class="wrap reveal">
-    <span class="kicker"><span class="num">03</span> Funcionalidades</span>
-    <h2>Tudo que seu atendimento<br>precisa, no automático</h2>
-
-    <div class="bento">
-      <article class="bcard span4">
-        <div class="visual">
-          <div class="mini-inbox" aria-hidden="true">
-            <div class="mini-row">
-              <span class="mini-av" style="background:#ede9fe;color:#4c1d95">MC</span>
-              <div><div class="who">Maria Clara</div><div class="what">Quanto fica pra entregar no Sítio Cercado?</div></div>
-              <span class="tag tag-ia">● Assistente atendendo</span>
-            </div>
-            <div class="mini-row">
-              <span class="mini-av" style="background:#fdeec9;color:#8a5a00">JR</span>
-              <div><div class="who">João Roberto</div><div class="what">Meu pedido veio trocado, consegue ver?</div></div>
-              <span class="tag tag-humano">● Precisa da equipe</span>
-            </div>
-            <div class="mini-row">
-              <span class="mini-av" style="background:#dcf5e3;color:#0b6b34">AS</span>
-              <div><div class="who">Ana Souza</div><div class="what">Obrigada! Já fiz o Pix 😊</div></div>
-              <span class="tag tag-ia">● Assistente atendendo</span>
-            </div>
-          </div>
-        </div>
-        <div class="body">
-          <h3>Painel de conversas</h3>
-          <p>Todas as conversas num lugar só, com histórico completo. Você enxerga na hora quem o assistente está atendendo e quem está esperando uma pessoa.</p>
-        </div>
+<!-- RECURSOS -->
+<section id="recursos" style="padding-top:8px">
+  <div class="wrap">
+    <span class="kicker">Recursos reais</span>
+    <h2>Feito pra rotina de restaurante</h2>
+    <p class="lead" style="margin-top:16px">Sem promessa milagrosa: é o que o sistema já faz hoje, testado com cardápio de verdade.</p>
+    <div class="features">
+      <article class="feat">
+        <div class="ic" aria-hidden="true">🍽️</div>
+        <h3>Cardápio do dia</h3>
+        <p>Proteínas que mudam todo dia aparecem no cardápio. Item de dia certo — feijoada só no sábado, salmão só na sexta — some nos outros dias.</p>
+        <span class="tag">Funcionando</span>
       </article>
-
-      <article class="bcard span2">
-        <div class="visual">
-          <div class="big-stat">24h</div>
-          <p style="font-weight:700;color:var(--muted);margin-top:8px">inclusive domingo, feriado e madrugada</p>
-        </div>
-        <div class="body">
-          <h3>Atende fora do horário</h3>
-          <p>Cliente chamou com a loja fechada? Ele recebe resposta, cardápio e já deixa o pedido encaminhado pra abertura.</p>
-        </div>
+      <article class="feat">
+        <div class="ic" aria-hidden="true">🛵</div>
+        <h3>Taxa por distância</h3>
+        <p>Calcula pela distância do endereço do cliente até a loja, com suas faixas de preço. Fora do raio, não fecha e não inventa taxa.</p>
+        <span class="tag">Funcionando</span>
       </article>
-
-      <article class="bcard span2">
-        <div class="visual">
-          <div class="bubble-demo" aria-hidden="true">
-            <div class="b me">Vocês fazem entrega pra festa no sábado?</div>
-            <div class="b sys">↪ Conversa passada para a equipe, com resumo</div>
-          </div>
-        </div>
-        <div class="body">
-          <h3>Não sabe? Chama uma pessoa</h3>
-          <p>O assistente só responde o que está cadastrado. Fora disso, ele não chuta: passa a conversa pra sua equipe com tudo resumido.</p>
-        </div>
+      <article class="feat">
+        <div class="ic" aria-hidden="true">📝</div>
+        <h3>Pedido completo</h3>
+        <p>Item, observação, endereço, pagamento. Dinheiro pergunta o troco. Pix manda a chave e pede o comprovante — “já paguei” sozinho não confirma nada.</p>
+        <span class="tag">Funcionando</span>
       </article>
-
-      <article class="bcard span2">
-        <div class="visual">
-          <div class="funnel" aria-hidden="true">
-            <div class="col"><h4>Novo</h4><div class="card">Fernanda<small>Perguntou o preço</small></div><div class="card">Lucas<small>Veio do Instagram</small></div></div>
-            <div class="col"><h4>Atendendo</h4><div class="card hot">Mariana<small>Montando o pedido</small></div></div>
-            <div class="col"><h4>Pedido</h4><div class="card">Paulo<small>Confirmado ✓</small></div></div>
-          </div>
-        </div>
-        <div class="body">
-          <h3>Funil em quadros</h3>
-          <p>Cada conversa vira um cartão que anda sozinho entre as etapas. Nada de cliente esquecido no meio das mensagens.</p>
-        </div>
+      <article class="feat">
+        <div class="ic" aria-hidden="true">🙋</div>
+        <h3>Não sabe? Chama a equipe</h3>
+        <p>Preço, horário ou disponibilidade fora do cadastro: o robô não chuta. Passa a conversa pra uma pessoa, com tudo resumido.</p>
+        <span class="tag">Funcionando</span>
       </article>
-
-      <article class="bcard span2">
-        <div class="visual">
-          <div class="chips" aria-hidden="true">
-            <span>Cardápio e preços</span><span>Taxa e prazo</span><span>Horários</span>
-            <span>Formas de pagamento</span><span>Endereço</span><span>Promoções</span>
-          </div>
-        </div>
-        <div class="body">
-          <h3>Respostas do seu negócio</h3>
-          <p>As perguntas que se repetem todo dia, respondidas do seu jeito, com os dados reais da sua loja.</p>
-        </div>
+      <article class="feat">
+        <div class="ic" aria-hidden="true">📊</div>
+        <h3>Painel e funil</h3>
+        <p>Conversas organizadas: quem só perguntou, quem está montando pedido e quem já confirmou. Nada de cliente perdido no meio das mensagens.</p>
+        <span class="tag">Funcionando</span>
+      </article>
+      <article class="feat">
+        <div class="ic" aria-hidden="true">🔒</div>
+        <h3>Conexão oficial + Saipos</h3>
+        <p>Ligação pelo caminho oficial da Meta, sem risco de banir o número. Integração com a Saipos já provada em ambiente de testes, em homologação para produção.</p>
+        <span class="tag soon">Saipos em homologação</span>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= SEGMENTOS (ABAS) ================= -->
-<section style="padding-top:20px">
-  <div class="wrap reveal">
-    <span class="kicker"><span class="num">04</span> Para o seu ramo</span>
-    <h2>Veja como ele atende<br>no seu restaurante</h2>
-
-    <div class="tabs" role="tablist" aria-label="Exemplos por segmento">
-      <button type="button" role="tab" aria-selected="true" data-seg="comida">🍔 Alimentação</button>
-      <button type="button" role="tab" aria-selected="false" data-seg="pizza">🍕 Pizzaria</button>
-      <button type="button" role="tab" aria-selected="false" data-seg="marmita">🍱 Marmita</button>
-      <button type="button" role="tab" aria-selected="false" data-seg="acai">🍧 Açaí e doces</button>
-    </div>
-
-    <div class="tab-panel" id="tabPanel" role="tabpanel"></div>
-  </div>
-</section>
-
-<!-- ================= CASE PILOTO ================= -->
-<section style="padding-top:20px">
-  <div class="wrap reveal">
-    <div class="case">
-      <div>
-        <span class="kicker"><span class="num">05</span> Primeiros clientes</span>
-        <h2>Primeira loja parceira: piloto em preparação</h2>
-        <p>O AtendeJá nasceu dentro da rotina de quem trabalha com entrega e vê, todo dia, loja perdendo pedido por demora na resposta. Estamos preparando a primeira implantação aqui em Curitiba — e o resultado, com o depoimento da loja, vai ser publicado nesta página.</p>
-        <ul class="perks">
-          <li><span class="tick">✓</span> Preço de piloto para os primeiros restaurantes, em troca de depoimento</li>
-          <li><span class="tick">✓</span> Implantação acompanhada de perto, com ajustes até ficar redondo</li>
-          <li><span class="tick">✓</span> Sem fidelidade: se não fizer sentido pra sua loja, você cancela</li>
-        </ul>
-      </div>
-      <div class="quote-slot">
-        <div class="stars" aria-hidden="true">★★★★★</div>
-        <p><strong>Espaço reservado para o depoimento<br>da primeira loja parceira.</strong></p>
-        <p>Quer ser uma das primeiras e aparecer aqui? Fale com a gente e garanta a condição de piloto.</p>
-        <a class="btn btn-lime" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20saber%20da%20condi%C3%A7%C3%A3o%20de%20piloto%20para%20meu%20restaurante/delivery." target="_blank" rel="noopener noreferrer" style="margin-top:22px">Quero a condição de piloto</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PLANOS ================= -->
-<section id="planos" style="padding-top:20px">
-  <div class="wrap reveal">
-    <span class="kicker"><span class="num">06</span> Planos</span>
-    <h2>Preço claro, sem surpresa</h2>
-    <p class="lead" style="margin-top:18px">Valores de lançamento para as primeiras lojas. A implantação inclui montar o assistente com os dados da sua loja, testar com você e treinar a equipe.</p>
-
+<!-- PREÇO -->
+<section id="preco" style="padding-top:8px">
+  <div class="wrap">
+    <span class="kicker">Preço</span>
+    <h2>Só mensalidade, sem surpresa</h2>
     <div class="plans">
-      <article class="plan">
-        <h3>Essencial</h3>
-        <p class="desc">Para a loja que quer parar de perder mensagem e responder o básico na hora.</p>
-        <div class="price"><span class="from">a partir de</span><br><span class="value">R$ 197</span> <span class="per">/mês</span></div>
-        <p class="setup">+ implantação única de R$ 497</p>
-        <ul>
-          <li>Assistente no WhatsApp da loja (1 número)</li>
-          <li>Cardápio/preços, horário, endereço e pagamento</li>
-          <li>Taxa de entrega por distância e prazo</li>
-          <li>Passa pra equipe quando não sabe responder</li>
-          <li>Painel de conversas com histórico</li>
-          <li>Ajustes de preço e cardápio no mês</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20tenho%20interesse%20no%20plano%20Essencial%20%28R%24%20197/m%C3%AAs%20%2B%20implanta%C3%A7%C3%A3o%20de%20R%24%20497%29%20para%20meu%20restaurante/delivery.%20Pode%20me%20mostrar%20a%20demonstra%C3%A7%C3%A3o%3F" target="_blank" rel="noopener noreferrer">Quero o Essencial</a>
-      </article>
-
       <article class="plan featured">
-        <span class="flag">Mais completo</span>
-        <h3>Completo</h3>
-        <p class="desc">Para quem recebe muito pedido pelo WhatsApp e quer o atendimento organizado de ponta a ponta.</p>
-        <div class="price"><span class="from">a partir de</span><br><span class="value">R$ 297</span> <span class="per">/mês</span></div>
-        <p class="setup">+ implantação única de R$ 997</p>
+        <span class="flag">Lançamento</span>
+        <h3>AtendeJá para restaurantes</h3>
+        <p class="desc">Primeiro mês é de piloto: a gente testa junto com a sua loja e ajusta os erros. Depois, mensalidade cheia.</p>
+        <div class="price">
+          <span class="value">R$ 97</span> <span class="per">no primeiro mês</span>
+          <p class="then">depois R$ 197/mês · sem taxa de implantação no lançamento</p>
+        </div>
         <ul>
-          <li>Tudo do Essencial</li>
-          <li>Montagem completa do pedido ou agendamento</li>
-          <li>Funil em quadros para acompanhar cada cliente</li>
-          <li>Automações: etiquetas, lembretes e retorno ao cliente</li>
-          <li>Respostas para promoções e campanhas da loja</li>
-          <li>Suporte prioritário e revisão mensal das conversas</li>
+          <li>Robô no WhatsApp da loja, conexão oficial da Meta</li>
+          <li>Cardápio do dia, taxa por distância, troco e Pix</li>
+          <li>Painel de conversas e funil de pedidos</li>
+          <li>Ajustes acompanhados de perto no mês de piloto</li>
+          <li>Sem fidelidade: não fez sentido, cancela</li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20tenho%20interesse%20no%20plano%20Completo%20%28R%24%20297/m%C3%AAs%20%2B%20implanta%C3%A7%C3%A3o%20de%20R%24%20997%29%20para%20meu%20restaurante/delivery.%20Pode%20me%20mostrar%20a%20demonstra%C3%A7%C3%A3o%3F" target="_blank" rel="noopener noreferrer">Quero o Completo</a>
+        <a class="btn btn-wa" href="https://wa.me/5541995609105?text=Oi%21%20Quero%20o%20piloto%20do%20AtendeJ%C3%A1%20%28R%24%2097%20no%20primeiro%20m%C3%AAs%2C%20depois%20R%24%20197%2Fm%C3%AAs%29%20para%20meu%20restaurante%2Fdelivery.%20Pode%20me%20mostrar%20a%20demonstra%C3%A7%C3%A3o%3F" target="_blank" rel="noopener noreferrer">💬 Quero o piloto</a>
+      </article>
+      <article class="plan">
+        <h3>Plano completo</h3>
+        <p class="desc">Para operações maiores, com necessidades específicas. A gente conversa antes de prometer qualquer recurso.</p>
+        <div class="price">
+          <span class="value">R$ 297</span> <span class="per">/mês</span>
+          <p class="then">consulte condições</p>
+        </div>
+        <ul>
+          <li>Tudo do plano de lançamento</li>
+          <li>Escopo combinado caso a caso</li>
+          <li>Prioridade nos ajustes</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/5541995609105?text=Oi%21%20Quero%20saber%20do%20plano%20completo%20do%20AtendeJ%C3%A1%20%28R%24%20297%2Fm%C3%AAs%29%20para%20meu%20restaurante%2Fdelivery." target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a>
       </article>
     </div>
-    <p class="plans-note">Os custos de mensagens cobrados pela Meta (API oficial do WhatsApp) são conforme o uso da loja e ficam claros antes da contratação — sem letra miúda. O valor final depende do tamanho do cardápio/catálogo e do volume de atendimento.</p>
+    <p class="plans-note">As mensagens da API oficial da Meta têm custo conforme o uso da loja (as primeiras 1.000 respostas do mês são grátis; depois, centavos por mensagem). Isso fica claro antes de fechar — sem letra miúda.</p>
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section id="duvidas" style="padding-top:20px">
-  <div class="wrap reveal">
+<!-- FAQ -->
+<section id="duvidas" style="padding-top:8px">
+  <div class="wrap">
     <div style="text-align:center">
-      <span class="kicker"><span class="num">07</span> Dúvidas frequentes</span>
+      <span class="kicker">Dúvidas frequentes</span>
       <h2>Perguntou, respondeu</h2>
     </div>
     <div class="faq">
       <details>
         <summary>Preciso trocar o número de WhatsApp da loja?</summary>
-        <p>Na maioria dos casos, não. A conexão é feita pela API oficial da Meta (WhatsApp Business Platform), que é o caminho oficial e seguro. Na conversa inicial a gente avalia o seu número e explica exatamente como fica antes de qualquer mudança.</p>
+        <p>Não necessariamente. A conexão é pela API oficial da Meta, e hoje existe coexistência: o mesmo número pode ficar no aplicativo e no robô. Na conversa inicial a gente avalia seu caso antes de qualquer mudança.</p>
       </details>
       <details>
         <summary>E se o robô responder alguma coisa errada?</summary>
-        <p>Ele só responde com as informações que você cadastrou e aprovou no teste: preços, taxa, horário, pagamento. Se o cliente perguntar algo fora disso, o assistente não inventa — ele chama a sua equipe e passa a conversa com um resumo.</p>
+        <p>Ele só responde com o que está cadastrado e aprovado por você: cardápio, preços, taxa, horário. Fora disso, não inventa — chama a equipe. E o primeiro mês de piloto serve justamente pra testar e ajustar junto.</p>
       </details>
       <details>
-        <summary>Minha equipe ainda consegue atender pelo WhatsApp?</summary>
-        <p>Sim. O painel mostra todas as conversas: quem está com o assistente e quem precisa de uma pessoa. Qualquer pessoa da equipe pode assumir uma conversa a qualquer momento, com o histórico completo na tela.</p>
+        <summary>Isso é robô de QR Code que bane o número?</summary>
+        <p>Não. Só trabalhamos com a conexão oficial da Meta. Ferramenta não oficial viola os termos do WhatsApp e pode banir o número da sua loja — esse risco a gente não corre com o seu negócio.</p>
       </details>
       <details>
-        <summary>Isso é aqueles robôs de QR Code que banem o número?</summary>
-        <p>Não. A gente só trabalha com a conexão oficial da Meta ou com os recursos do próprio WhatsApp Business. Ferramenta não oficial por QR Code viola os termos e pode banir o número da sua loja — esse risco a gente não corre com o seu negócio.</p>
+        <summary>Minha equipe ainda atende pelo WhatsApp?</summary>
+        <p>Sim. O painel mostra quem está com o robô e quem precisa de uma pessoa. Qualquer um da equipe assume a conversa quando quiser, com o histórico completo.</p>
       </details>
       <details>
-        <summary>Quanto tempo leva para começar?</summary>
-        <p>Depende de você nos passar cardápio, preços e as informações da loja. Com os dados em mãos, montamos o assistente, testamos com você como se fosse cliente e só ligamos no número oficial depois da sua aprovação.</p>
-      </details>
-      <details>
-        <summary>Serve para o meu restaurante?</summary>
-        <p>Serve para restaurantes e delivery: lanchonete, hamburgueria, pizzaria, marmita, açaí e doces. Se o seu cliente chama no WhatsApp para perguntar cardápio, preço, taxa por distância, horário ou fazer pedido, o AtendeJá atende na hora.</p>
-      </details>
-      <details>
-        <summary>Tem fidelidade ou multa para cancelar?</summary>
-        <p>Não. A mensalidade é sem fidelidade: se o atendimento automático não fizer sentido para a sua loja, você cancela. A ideia é você ficar porque está vendendo mais e trabalhando com menos correria — não por contrato.</p>
+        <summary>Tem fidelidade?</summary>
+        <p>Não. É só mensalidade, sem multa pra cancelar. A ideia é você ficar porque está vendendo mais e trabalhando com menos correria — não por contrato.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ================= CONTATO ================= -->
-<section id="contato" style="padding-top:20px">
-  <div class="wrap reveal">
-    <div class="lead-box">
+<!-- CONTATO -->
+<section id="contato" style="padding-top:8px">
+  <div class="wrap">
+    <div class="contact">
       <div>
-        <span class="kicker"><span class="num">08</span> Demonstração gratuita</span>
-        <h2>Veja funcionando com a cara da sua loja</h2>
-        <p class="desc">Preencha ao lado e envie direto pelo WhatsApp. A gente responde com uma demonstração de 2 minutos, sem compromisso — se não fizer sentido pra você, sem problema.</p>
-        <ol class="lead-steps">
-          <li>Você preenche os dados do restaurante</li>
-          <li>Clica e cai direto no nosso WhatsApp, com a mensagem pronta</li>
-          <li>A gente mostra a demonstração e tira suas dúvidas</li>
-        </ol>
+        <span class="kicker">Contato</span>
+        <h2>Fala com a gente</h2>
+        <p class="desc">Chama no WhatsApp que a gente mostra a demonstração em 2 minutos, com o cardápio da sua loja. Sem compromisso: se não fizer sentido, sem problema.</p>
       </div>
-      <div>
-        <form class="lead" id="leadForm" novalidate>
-          <div class="field">
-            <label for="fNome">Seu nome</label>
-            <input id="fNome" type="text" placeholder="Ex.: Maria" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="fLoja">Nome do restaurante</label>
-            <input id="fLoja" type="text" placeholder="Ex.: Lanchonete da Maria" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="fSeg">Tipo de restaurante</label>
-            <select id="fSeg">
-              <option>Lanchonete / hamburgueria</option>
-              <option>Pizzaria</option>
-              <option>Marmita / restaurante</option>
-              <option>Açaí / doces</option>
-              <option>Restaurante / delivery</option>
-              <option>Outro tipo de alimentação</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fPlano">Plano de interesse</label>
-            <select id="fPlano">
-              <option>Quero conhecer primeiro (demonstração)</option>
-              <option>Essencial (R$ 197/mês + implantação de R$ 497)</option>
-              <option>Completo (R$ 297/mês + implantação de R$ 997)</option>
-              <option>Condição de piloto (primeiras lojas)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fMsg">O que mais toma tempo no seu WhatsApp hoje? <span style="color:var(--muted);font-weight:600">(opcional)</span></label>
-            <textarea id="fMsg" placeholder="Ex.: no pico ninguém consegue responder e a gente perde pedido"></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit" style="width:100%">Enviar pelo WhatsApp</button>
-          <p class="form-msg" id="formMsg" role="status"></p>
-          <div class="preview" id="preview">
-            <div class="b" id="previewText"></div>
-            <button class="btn btn-lime" type="button" id="copyBtn" style="width:100%;margin-top:14px">Abrir no WhatsApp</button>
-            <p style="font-weight:600;color:var(--muted);margin-top:12px;text-align:center">A conversa abre no WhatsApp com a mensagem pronta — é só enviar. 👍</p>
-          </div>
-        </form>
+      <div class="contact-cards">
+        <a class="contact-card" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20rob%C3%B4%20de%20WhatsApp%20para%20meu%20restaurante%2Fdelivery." target="_blank" rel="noopener noreferrer">
+          <span class="ic" aria-hidden="true">💬</span>
+          <span><small>WhatsApp</small><strong>(41) 99560-9105</strong></span>
+        </a>
+        <a class="contact-card" href="mailto:caiocamara.contato@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20AtendeJ%C3%A1%20para%20meu%20restaurante">
+          <span class="ic mail" aria-hidden="true">✉️</span>
+          <span><small>E-mail</small><strong>caiocamara.contato@gmail.com</strong></span>
+        </a>
       </div>
     </div>
   </div>
@@ -770,282 +445,47 @@ footer{padding:52px 0 120px;border-top:1px solid var(--line);margin-top:20px}
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      <a class="logo" href="#inicio" aria-label="AtendeJá — voltar ao início">
-        <span class="bubble" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </span>
-        AtendeJá
-      </a>
-      <p style="margin-top:12px">Atendimento automático no WhatsApp para restaurantes e delivery.<br>Curitiba e região metropolitana · PR</p>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#inicio" aria-label="AtendeJá — voltar ao início">
+          <span class="mark" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          AtendeJá
+        </a>
+        <p style="margin-top:12px">Robô de WhatsApp para restaurantes e delivery.<br>Curitiba e região metropolitana · PR</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#preco">Preço</a>
+        <a href="#contato">Contato</a>
+        <a href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer">Entrar</a>
+      </nav>
     </div>
-    <nav aria-label="Navegação do rodapé">
-      <a href="#demonstracao">Demonstração</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#planos">Planos</a>
-      <a href="#contato">Falar com a gente</a>
-      <a href="https://atendeja.onrender.com" target="_blank" rel="noopener noreferrer">Entrar — área do cliente</a>
-    </nav>
+    <p class="honest">Transparência: o AtendeJá é um projeto em fase de piloto, feito por quem conhece a rotina de delivery por dentro. Sem fingir empresa grande — você fala direto com quem constrói e ajusta o sistema.</p>
   </div>
 </footer>
 
-<div class="mobile-cta">
-  <a class="btn btn-ghost" href="#demonstracao">Ver demonstração</a>
-  <a class="btn btn-primary" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20atendimento%20autom%C3%A1tico%20no%20WhatsApp%20para%20meu%20restaurante/delivery." target="_blank" rel="noopener noreferrer">Quero pro restaurante</a>
-</div>
+<a class="wa-float" href="https://wa.me/5541995609105?text=Oi%21%20Vi%20a%20p%C3%A1gina%20do%20AtendeJ%C3%A1%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20rob%C3%B4%20de%20WhatsApp%20para%20meu%20restaurante%2Fdelivery." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+  <span>Falar no WhatsApp</span>
+</a>
 
 <script>
 (function(){
   "use strict";
-
-  /* ---------- demonstração (chat) ---------- */
-  var chat = document.getElementById("chat");
-  var form = document.getElementById("chatForm");
-  var input = document.getElementById("chatInput");
-
-  function now(){
-    var d = new Date();
-    var h = String(d.getHours()).padStart(2,"0");
-    var m = String(d.getMinutes()).padStart(2,"0");
-    return h + ":" + m;
-  }
-  function addMsg(text, who){
-    var div = document.createElement("div");
-    div.className = "msg " + who;
-    div.appendChild(document.createTextNode(text));
-    var t = document.createElement("span");
-    t.className = "time";
-    t.textContent = now() + (who === "bot" ? "  ✓✓" : "");
-    div.appendChild(t);
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
-    return div;
-  }
-  function botReply(text){
-    var typing = document.createElement("div");
-    typing.className = "msg bot typing";
-    typing.setAttribute("aria-hidden","true");
-    typing.innerHTML = "<span></span><span></span><span></span>";
-    chat.appendChild(typing);
-    chat.scrollTop = chat.scrollHeight;
-    setTimeout(function(){
-      typing.remove();
-      addMsg(text, "bot");
-    }, 750);
-  }
-
-  var MENU = "Nosso cardápio de hoje 🍔\n\n• X-Burger — R$ 24,90\n• X-Salada — R$ 26,90\n• X-Bacon — R$ 29,90\n• Porção de fritas — R$ 18,90\n• Refrigerante lata — R$ 6,00\n\nQuer pedir algum? É só me falar o item e o endereço de entrega.";
-  var TAXA = "Entregamos sim! 🛵\n\nA taxa é calculada pela distância do seu endereço até a loja — neste exemplo, R$ 6,00 e o prazo médio é de 40 a 60 minutos.\n\nQuer que eu já monte seu pedido?";
-  var HORARIO = "Funcionamos todos os dias:\n\n🕚 Almoço: 11h às 14h30\n🌙 Janta: 18h às 23h\n\nMesmo fora do horário eu respondo por aqui e deixo seu pedido encaminhado. 😉";
-  var PAGAMENTO = "Aceitamos Pix, cartão de crédito/débito na entrega e dinheiro.\n\nNo Pix, a chave é enviada assim que o pedido é confirmado. 👍";
-  var ENDERECO = "Estamos na Rua Exemplo, 123 — Centro.\n\nVocê pode retirar no balcão ou pedir entrega. Como prefere?";
-  var PEDIDO = "Perfeito! Vamos montar seu pedido 📝\n\nMe fala:\n1) O que você quer pedir\n2) Seu nome\n3) Endereço de entrega\n\nAí eu confirmo o total com a taxa antes de fechar.";
-  var HUMANO = "Claro! Já chamei alguém da equipe para continuar com você por aqui, com todo o histórico da nossa conversa. Um instante 🙋";
-  var FALLBACK = "Boa pergunta! Essa eu não tenho cadastrada aqui, então já passei sua conversa para a equipe da loja responder certinho — sem chute. 🙋\n\nEnquanto isso, posso te mostrar o cardápio, a taxa de entrega ou o horário. O que prefere?";
-
-  function answer(q){
-    var s = q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-    if(/(cardapio|menu|preco|precos|quanto custa|lanche|burger|pizza|produto)/.test(s)) return MENU;
-    if(/(taxa|entrega|entregam|bairro|frete|prazo|demora)/.test(s)) return TAXA;
-    if(/(horario|aberto|abre|fecha|funciona|domingo|feriado)/.test(s)) return HORARIO;
-    if(/(pix|cartao|pagamento|pagar|dinheiro|forma)/.test(s)) return PAGAMENTO;
-    if(/(endereco|onde fica|localizacao|retirar|balcao)/.test(s)) return ENDERECO;
-    if(/(pedido|pedir|quero|comprar|encomenda|agendar|marcar)/.test(s)) return PEDIDO;
-    if(/(humano|atendente|pessoa|falar com|reclamacao|problema)/.test(s)) return HUMANO;
-    if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(s))
-      return "Oi! 👋 Que bom te ver por aqui.\n\nPosso te mostrar o cardápio, a taxa de entrega ou já montar seu pedido. O que você prefere?";
-    return FALLBACK;
-  }
-
-  function send(text){
-    var clean = (text || "").trim();
-    if(!clean) return;
-    addMsg(clean, "user");
-    botReply(answer(clean));
-  }
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    send(input.value);
-    input.value = "";
-    input.focus();
-  });
-  document.getElementById("quick").addEventListener("click", function(e){
-    var btn = e.target.closest("button[data-q]");
-    if(btn) send(btn.getAttribute("data-q"));
-  });
-
-  addMsg("Oi! 👋 Eu sou o assistente da Loja Exemplo.\n\nRespondo na hora sobre cardápio, taxa de entrega, horário e já monto seu pedido.\n\nPergunta aí embaixo como se fosse cliente 👇", "bot");
-
-  /* ---------- abas por segmento ---------- */
-  var SEG = {
-    comida: {
-      title: "Alimentação: pedido montado sem travar a cozinha",
-      desc: "No pico do almoço e da janta, ninguém da equipe consegue parar pra responder. O assistente segura a onda: manda o cardápio, informa taxa e prazo, monta o pedido e só chama a loja pra confirmar.",
-      points: ["Cardápio e preços sempre atualizados","Taxa por distância, calculada pelo endereço do cliente","Pedido organizado: item, endereço e pagamento"],
-      chat: [
-        ["Boa noite! Vocês entregam no Sítio Cercado? Quanto é a taxa?", true],
-        ["Boa noite! Entregamos sim 🛵 A taxa é R$ 6,00 e o prazo médio é de 40 a 60 min.\nQuer ver o cardápio?", false],
-        ["Quero um X-Bacon e uma fritas", true],
-        ["Anotado! 📝 X-Bacon (R$ 29,90) + fritas (R$ 18,90) + taxa (R$ 6,00) = R$ 54,80.\nMe passa seu endereço e a forma de pagamento pra eu confirmar?", false]
-      ]
-    },
-    pizza: {
-      title: "Pizzaria: pedido completo sem ocupar o telefone",
-      desc: "Cliente pergunta sabor, borda e taxa. O assistente manda o cardápio, calcula a taxa pela distância do endereço e monta o pedido.",
-      points: ["Cardápio e preços sempre atualizados","Taxa por distância pelo endereço","Pedido organizado: item, endereço e pagamento"],
-      chat: [
-        ["Boa noite! Quanto fica uma pizza grande de calabresa entregue aqui?", true],
-        ["Boa noite! 🍕 A grande de calabresa é R$ 59,90. Me passa seu endereço que calculo a taxa pela distância?", false],
-        ["Rua Exemplo, 123", true],
-        ["Taxa de R$ 6,00 neste exemplo. Total R$ 65,90. Pix, cartão ou dinheiro?", false]
-      ]
-    },
-    marmita: {
-      title: "Marmita: cardápio do dia respondido na hora",
-      desc: "Proteínas do dia, tamanhos e taxa por distância: o assistente responde no pico do almoço sem travar a equipe.",
-      points: ["Cardápio do dia com proteínas","Item só no dia certo, como feijoada no sábado","Taxa por distância e pedido montado"],
-      chat: [
-        ["Oi! O que tem hoje?", true],
-        ["Oi! 🍱 Proteínas de hoje: alcatra e coxa de frango. Marmita P R$ 22,90 e G R$ 29,90.", false],
-        ["Quero uma G, entrega aqui perto", true],
-        ["Anotado! Me passa seu endereço que calculo a taxa pela distância e confirmo o total.", false]
-      ]
-    },
-    acai: {
-      title: "Açaí e doces: pedido rápido, sem espera",
-      desc: "Tamanhos, adicionais e formas de pagamento respondidos na hora, com pedido montado para a loja confirmar.",
-      points: ["Tamanhos e preços na hora","Taxa por distância pelo endereço","Cliente cai no funil pra equipe fechar"],
-      chat: [
-        ["Oi, quanto é o açaí de 500ml?", true],
-        ["Oi! 🍧 O de 500ml é R$ 24,90. Retirada ou entrega?", false],
-        ["Entrega, aceita Pix?", true],
-        ["Aceita sim! Me passa seu endereço que calculo a taxa pela distância e mando a chave Pix.", false]
-      ]
-    }
-  };
-
-  var panel = document.getElementById("tabPanel");
-  function renderSeg(key){
-    var d = SEG[key];
-    if(!d) return;
-    panel.innerHTML = "";
-    var left = document.createElement("div");
-    var h = document.createElement("h3"); h.textContent = d.title;
-    var p = document.createElement("p"); p.className = "desc"; p.textContent = d.desc;
-    var ul = document.createElement("ul");
-    d.points.forEach(function(pt){
-      var li = document.createElement("li"); li.textContent = pt; ul.appendChild(li);
-    });
-    left.appendChild(h); left.appendChild(p); left.appendChild(ul);
-
-    var right = document.createElement("div");
-    right.className = "tab-chat";
-    d.chat.forEach(function(pair){
-      var b = document.createElement("div");
-      b.className = "b" + (pair[1] ? " me" : "");
-      b.textContent = pair[0];
-      right.appendChild(b);
-    });
-    panel.appendChild(left); panel.appendChild(right);
-  }
-  var tabBtns = document.querySelectorAll(".tabs button[data-seg]");
-  tabBtns.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      tabBtns.forEach(function(b){ b.setAttribute("aria-selected","false"); });
-      btn.setAttribute("aria-selected","true");
-      renderSeg(btn.getAttribute("data-seg"));
-    });
-  });
-  renderSeg("comida");
-
-  /* ---------- planos -> formulário ---------- */
-  var planoSelect = document.getElementById("fPlano");
-  document.querySelectorAll("[data-plan]").forEach(function(link){
-    link.addEventListener("click", function(){
-      planoSelect.value = link.getAttribute("data-plan");
-    });
-  });
-
-  /* ---------- formulário / mensagem pronta ---------- */
-  var leadForm = document.getElementById("leadForm");
-  var formMsg = document.getElementById("formMsg");
-  var preview = document.getElementById("preview");
-  var previewText = document.getElementById("previewText");
-  var copyBtn = document.getElementById("copyBtn");
-  var lastMessage = "";
-
-  leadForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var nome = document.getElementById("fNome").value.trim();
-    var loja = document.getElementById("fLoja").value.trim();
-    var seg = document.getElementById("fSeg").value;
-    var plano = planoSelect.value;
-    var extra = document.getElementById("fMsg").value.trim();
-
-    if(!nome || !loja){
-      formMsg.className = "form-msg err";
-      formMsg.textContent = "Preencha seu nome e o nome do restaurante pra enviar. 🙂";
-      preview.classList.remove("show");
-      return;
-    }
-    lastMessage =
-      "Oi! Sou " + nome + ", do restaurante " + loja + " (" + seg.toLowerCase() + ").\n" +
-      "Vi a página do AtendeJá e quero saber mais sobre o atendimento automático no WhatsApp.\n" +
-      "Interesse: " + plano + "." +
-      (extra ? "\nHoje, o que mais toma tempo no nosso WhatsApp: " + extra : "") +
-      "\nPode me mostrar a demonstração?";
-    previewText.textContent = lastMessage;
-    preview.classList.add("show");
-    formMsg.className = "form-msg ok";
-    formMsg.textContent = "Abrindo o WhatsApp com sua mensagem pronta…";
-    window.open("https://wa.me/5541995609105?text=" + encodeURIComponent(lastMessage), "_blank", "noopener");
-    copyBtn.textContent = "Abrir no WhatsApp";
-    preview.scrollIntoView({behavior:"smooth", block:"nearest"});
-  });
-
-  copyBtn.addEventListener("click", function(){
-    if(!lastMessage) return;
-    window.open("https://wa.me/5541995609105?text=" + encodeURIComponent(lastMessage), "_blank", "noopener");
-    return;
-    function done(){
-      copyBtn.textContent = "✓ Mensagem copiada!";
-      formMsg.className = "form-msg ok";
-      formMsg.textContent = "Abrindo o WhatsApp com sua mensagem pronta…";
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastMessage).then(done, function(){ fallback(); });
-    } else {
-      fallback();
-    }
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = lastMessage;
-      ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); }
-      catch(err){
-        formMsg.className = "form-msg err";
-        formMsg.textContent = "Não consegui copiar automaticamente — selecione o texto acima e copie manualmente.";
+  // Ano automático não é necessário; script mínimo só para suavizar âncoras em navegadores antigos.
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if(id.length > 1){
+        var el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth"}); history.replaceState(null,"",id); }
       }
-      ta.remove();
-    }
+    });
   });
-
-  /* ---------- revelação suave ao rolar ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, {threshold: 0.08});
-    reveals.forEach(function(el){ io.observe(el); });
-  } else {
-    reveals.forEach(function(el){ el.classList.add("in"); });
-  }
 })();
 </script>
 </body>
